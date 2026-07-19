@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRAINZ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="nebula"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ── top ─────────────────────────────────────────────────── -->
+  <header class="hud-top">
+    <h1 class="wordmark">BRAINZ</h1>
+  </header>
+
+  <!-- ── left rail: commands only, collapsible ───────────────── -->
+  <aside class="hud-left">
+    <section class="panel" id="cmd-panel">
+      <button class="phead ptoggle" id="cmd-toggle" aria-expanded="true">
+        <span>Commands</span><span class="chev">▾</span>
+      </button>
+      <div class="directives" id="directives">
+        <button class="dir" data-action="lint">
+          <span class="box">▢</span>
+          <span class="dtxt"><b>Lint the wiki</b><em>orphans · broken links · stale pages</em></span>
+        </button>
+        <div class="dir dir-split">
+          <span class="box">▢</span>
+          <span class="dtxt"><b>Ingest a source</b>
+            <select id="ingest-file" aria-label="raw file"></select>
+          </span>
+          <button class="run" data-action="ingest">RUN</button>
+        </div>
+        <button class="dir" data-action="session">
+          <span class="box">▢</span>
+          <span class="dtxt"><b>Log a session</b><em>append a dated entry from a summary</em></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel" id="agenda-panel">
+      <button class="phead ptoggle" id="agenda-toggle" aria-expanded="true">
+        <span>Agenda</span><span class="chev">▾</span>
+      </button>
+      <div class="agenda" id="agenda">
+        <form class="task-add" id="task-add">
+          <input id="task-title" placeholder="new task…" autocomplete="off" />
+          <input id="task-due" type="date" aria-label="due date" />
+          <button type="submit" title="add task" aria-label="add task">+</button>
+        </form>
+        <div class="task-list" id="task-list"></div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ── hero readout ────────────────────────────────────────── -->
+  <div class="hero" id="hero">
+    <div class="hero-num" id="hero-num">—</div>
+    <div class="hero-label" id="hero-label">nodes</div>
+  </div>
+
+  <!-- ── ask dock ────────────────────────────────────────────── -->
+  <div class="dock" id="dock">
+    <div class="console" id="console" hidden>
+      <div class="con-head">
+        <span class="con-title">console <span id="con-state"></span></span>
+        <div class="con-actions">
+          <button id="con-min" title="minimize" aria-label="minimize">▾</button>
+          <button id="con-close" title="close" aria-label="close">×</button>
+        </div>
+      </div>
+      <div class="con-body" id="con-body"></div>
+    </div>
+    <form class="ask" id="ask-form">
+      <span class="prompt" id="ask-prompt">▸</span>
+      <span class="ctx" id="ctx" hidden><b id="ctx-name"></b><button type="button" id="ctx-clear" aria-label="clear">×</button></span>
+      <input id="ask-box" autocomplete="off" placeholder="ask the brain — or click a node to open it" />
+      <button class="send" id="ask-send" type="submit">ASK</button>
+    </form>
+  </div>
+
+  <!-- ── reader overlay ──────────────────────────────────────── -->
+  <aside class="reader" id="reader" data-open="false" aria-hidden="true">
+    <div class="rhead">
+      <div>
+        <div class="rkind" id="reader-kind"></div>
+        <h2 class="rtitle" id="reader-title"></h2>
+      </div>
+      <button id="reader-close" aria-label="close">×</button>
+    </div>
+    <div class="rmeta" id="reader-meta"></div>
+    <article class="rbody" id="reader-body"></article>
+  </aside>
+
+  <script src="nebula.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

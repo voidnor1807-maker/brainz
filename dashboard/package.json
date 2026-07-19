@@ -1,0 +1,14 @@
+{
+  "name": "brainz-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Command center for a personal LLM wiki — graph explorer + Claude-powered ask + wiki actions.",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}

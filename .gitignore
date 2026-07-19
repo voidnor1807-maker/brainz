@@ -1,0 +1,19 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Obsidian per-machine workspace state (contains local paths + open-file history)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# ---------------------------------------------------------------------------
+# Personal content. This repo is the SCAFFOLD only — the wiki it generates is
+# about you. Keep these ignored unless you have deliberately decided to
+# publish your own knowledge base.
+# ---------------------------------------------------------------------------
+raw/*
+!raw/README.md
+
+wiki/pages/*
+!wiki/pages/.gitkeep
